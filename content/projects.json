@@ -181,9 +181,9 @@
       }
     },
     {
-      "slug": "applyai",
-      "title": "ApplyAI",
-      "headline": "ApplyAI: a command center for my job search",
+      "slug": "sarah",
+      "title": "SARAH",
+      "headline": "SARAH: a command center for my day",
       "kind": [
         "Personal software",
         "June to October 2026"
@@ -193,7 +193,7 @@
         "label": "In personal use",
         "detail": "runs on my laptop"
       },
-      "desc": "A dashboard on my laptop that runs my job search and daily routine from one screen. It began as a React job-feed prototype called ApplyAI and grew into SARAH: one Python server, one HTML page, 47 commits.",
+      "desc": "A dashboard on my laptop that runs my job search and daily routine from one screen. It began as a React job-feed prototype and grew into this: one Python server, one HTML page, 47 commits.",
       "myPart": "All of it, built with Claude Code as a pair programmer.",
       "team": "Solo.",
       "tools": [
@@ -207,7 +207,7 @@
         "src": "sarah-today.jpg",
         "alt": "The SARAH dashboard's Today screen with sample data: the next task, the day's numbers and a task list"
       },
-      "og": "og-applyai.jpg",
+      "og": "og-sarah.jpg",
       "result": {
         "value": "47 commits",
         "text": "in under five months, two files and 6,841 lines"

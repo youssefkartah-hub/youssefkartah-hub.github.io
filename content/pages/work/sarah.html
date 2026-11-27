@@ -1,7 +1,7 @@
 <!--
-title: ApplyAI: a command center for my job search
+title: SARAH: a command center for my day
 description: Case study. A local dashboard, one Python server and one HTML page, that runs a job search and a daily routine from one screen, built on the rule that it scores only the inputs I control.
-lede: ApplyAI began as a React prototype that scored job postings against my résumé. It grew into a dashboard on my laptop, later renamed SARAH, that holds my job search and my daily routine on one screen. It is built on one rule: score yourself only on the inputs you control.
+lede: A dashboard that runs on my laptop and holds my job search and my daily routine on one screen. It started as an application tracker and grew into a personal command center. It is built on one rule: score yourself only on the inputs you control.
 -->
 {{case-head}}
 
@@ -172,7 +172,7 @@ lede: ApplyAI began as a React prototype that scored job postings against my ré
       <p>I rebuilt Resume Match as a local engine that reads a posting's stated requirements and keywords and checks them against my resume, with the AI review as an opt-in. The voice assistant follows the same rule: it always works by pattern matching, with Claude as an optional brain. The core runs with no key and sends nothing anywhere, and the match screen says plainly what a local analysis can and cannot judge.</p></div>
 
     <h3>Where it started: ranking postings</h3>
-    <div class="prose"><p>The very first version was a React prototype called ApplyAI: a live job feed scored against my resume. Asking for jobs from the last 3 days returned nothing, because new postings take time to be indexed. Fresh matters, but it should be a weight in the ranking instead of a filter that empties the feed.</p>
+    <div class="prose"><p>The very first version was a React prototype: a live job feed scored against my resume. Asking for jobs from the last 3 days returned nothing, because new postings take time to be indexed. Fresh matters, but it should be a weight in the ranking instead of a filter that empties the feed.</p>
       <p>I pulled the past week of postings and blended match with freshness: 65% match score, 35% how recently it was posted. The formula is straight from the prototype's code.</p></div>
     <div class="callout">
       <p class="label">The ranking formula</p>

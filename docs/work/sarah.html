@@ -4,16 +4,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ApplyAI: a command center for my job search · Youssef Kartah</title>
+<title>SARAH: a command center for my day · Youssef Kartah</title>
 <meta name="description" content="Case study. A local dashboard, one Python server and one HTML page, that runs a job search and a daily routine from one screen, built on the rule that it scores only the inputs I control.">
 
-<link rel="canonical" href="https://youssefkartah-hub.github.io/work/applyai.html">
-<meta property="og:url" content="https://youssefkartah-hub.github.io/work/applyai.html">
+<link rel="canonical" href="https://youssefkartah-hub.github.io/work/sarah.html">
+<meta property="og:url" content="https://youssefkartah-hub.github.io/work/sarah.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Youssef Kartah">
-<meta property="og:title" content="ApplyAI: a command center for my job search">
+<meta property="og:title" content="SARAH: a command center for my day">
 <meta property="og:description" content="Case study. A local dashboard, one Python server and one HTML page, that runs a job search and a daily routine from one screen, built on the rule that it scores only the inputs I control.">
-<meta property="og:image" content="https://youssefkartah-hub.github.io/assets/media/og-applyai.jpg">
+<meta property="og:image" content="https://youssefkartah-hub.github.io/assets/media/og-sarah.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,8 +37,8 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <header class="ph">
   <div class="wrap">
     <p class="row-kind">Personal software · June to October 2026</p>
-    <h1>ApplyAI: a command center for my job search</h1>
-    <p class="lede">ApplyAI began as a React prototype that scored job postings against my résumé. It grew into a dashboard on my laptop, later renamed SARAH, that holds my job search and my daily routine on one screen. It is built on one rule: score yourself only on the inputs you control.</p>
+    <h1>SARAH: a command center for my day</h1>
+    <p class="lede">A dashboard that runs on my laptop and holds my job search and my daily routine on one screen. It started as an application tracker and grew into a personal command center. It is built on one rule: score yourself only on the inputs you control.</p>
     <dl class="spec">
       <div><dt>Status</dt><dd><span class="status status-done"><b>In personal use</b> <span>runs on my laptop</span></span></dd></div>
       <div><dt>My part</dt><dd>All of it, built with Claude Code as a pair programmer.</dd></div>
@@ -256,7 +256,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p>I rebuilt Resume Match as a local engine that reads a posting's stated requirements and keywords and checks them against my resume, with the AI review as an opt-in. The voice assistant follows the same rule: it always works by pattern matching, with Claude as an optional brain. The core runs with no key and sends nothing anywhere, and the match screen says plainly what a local analysis can and cannot judge.</p></div>
 
     <h3>Where it started: ranking postings</h3>
-    <div class="prose"><p>The very first version was a React prototype called ApplyAI: a live job feed scored against my resume. Asking for jobs from the last 3 days returned nothing, because new postings take time to be indexed. Fresh matters, but it should be a weight in the ranking instead of a filter that empties the feed.</p>
+    <div class="prose"><p>The very first version was a React prototype: a live job feed scored against my resume. Asking for jobs from the last 3 days returned nothing, because new postings take time to be indexed. Fresh matters, but it should be a weight in the ranking instead of a filter that empties the feed.</p>
       <p>I pulled the past week of postings and blended match with freshness: 65% match score, 35% how recently it was posted. The formula is straight from the prototype's code.</p></div>
     <div class="callout">
       <p class="label">The ranking formula</p>
