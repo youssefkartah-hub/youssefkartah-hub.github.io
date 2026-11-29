@@ -21,7 +21,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="../assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,7 +30,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../about.html" data-go>About</a><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="main">
 
@@ -47,6 +47,24 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     </dl>
   </div>
 </header>
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>Moving out means selling a dozen things in the last week of a lease: a dozen listings, a dozen chats and a dozen pickups.</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps"><li>Make the slowest step disappear: one capture of the room drafts every listing.</li><li>Let the AI draft and the seller decide: nothing goes live without approval.</li><li>Run the numbers before building a feature.</li></ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>A working prototype, recorded end to end: 6 photos of my own bedroom became 15 priced items, and a buyer can walk through the room in 3D and make an offer.</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>What went wrong, and how I fixed it</h3>
+      <ol class="fixes">
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>An investor pushed for in-app payments, which looked like the obvious next feature.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">What I did</span><p>The fees on a $120 sale left Roomly about $0.87, plus sales-tax and freight-damage liability, so I argued for in-person handoff instead.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>A room listing is a map to where someone sleeps.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>Coordinates are rounded before they leave the server, listings show a nearby landmark, and the address is shared only once both sides agree.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>A solo prototype needed shortcuts: a JSON-file database, message polling, plain-text passwords.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">What I did</span><p>Each one is written down with what replaces it, so nobody builds on it by mistake.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="standing" aria-labelledby="standing-h">
   <div class="wrap">

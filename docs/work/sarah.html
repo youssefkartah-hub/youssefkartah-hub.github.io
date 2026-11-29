@@ -21,7 +21,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="../assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,7 +30,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../about.html" data-go>About</a><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="main">
 
@@ -47,6 +47,24 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     </dl>
   </div>
 </header>
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>Hundreds of applications, each with its own emails, dates and status. A spreadsheet could store them but couldn't tell me what to do next.</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps"><li>Score only the inputs I control: applications sent, follow-ups done.</li><li>Keep one source of truth: Notion holds the data and the dashboard reads it.</li><li>Reproduce a bug before touching it, and make the server allow what it needs and refuse the rest.</li></ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>A local dashboard I open every morning: one Python server, one HTML page and 47 commits in five months, with my pace against a daily goal of 10 applications and a follow-up list with emails ready to send.</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>What went wrong, and how I fixed it</h3>
+      <ol class="fixes">
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>Archiving one application made several others disappear, because rows were identified by company and job title.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>Rows are now keyed by their unique Notion page ID, with a read-only diagnostic script to check the data.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>My own server would hand out key files to anyone who asked the right way: its blocklist missed encoded names and HEAD requests.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>It now serves exactly one page, refuses cross-site requests and anything that isn't JSON, and can't be framed.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>By September it measured many things I couldn't act on that day.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>I rebuilt it around lead measures in one commit: 1,431 lines added and 828 removed.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="standing" aria-labelledby="standing-h">
   <div class="wrap">

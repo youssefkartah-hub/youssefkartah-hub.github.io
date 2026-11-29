@@ -21,7 +21,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="../assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,7 +30,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../about.html" data-go>About</a><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="main">
 
@@ -47,6 +47,24 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     </dl>
   </div>
 </header>
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>Follow a taped line through an S-bend, turn 180° at a wall without the library's turn command, and race home with nobody touching the robot.</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps"><li>Build the controller one term at a time: bang-bang, then proportional, then integral, each fixing what the last one got wrong.</li><li>Give each sensor the job it is good at: line sensors to steer, the rangefinder to find the wall, the gyro for the turn.</li><li>Never act on a single reading: the wall has to show up several times in a row.</li></ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>A four-state program that ran the course hands-off in head-to-head races on race day, November 13, 2026.</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>What went wrong, and how I fixed it</h3>
+      <ol class="fixes">
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The robot keeps rotating 15 to 20 degrees after the motors stop, so a turn timed on the gyro alone overshoots.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>Slow down before 180°, then creep until a line sensor finds the tape, ignoring the tape until about 150° so the outbound line isn't mistaken for the way home.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The rangefinder returns 65535 when it sees nothing and can catch the next lane's wall, so one bad reading could start the turn mid-track.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>The program needs several readings in a row at 15 cm or less before it turns.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>With one motor slightly weaker, a proportional controller settles beside the line instead of on it.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>An integral term, clamped against wind-up and reset at every state change.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="standing" aria-labelledby="standing-h">
   <div class="wrap">

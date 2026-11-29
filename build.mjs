@@ -96,6 +96,7 @@ function projectRows(root) {
       <p class="row-kind">${p.kind.map(esc).join(' · ')}</p>
       <h2 id="p-${p.slug}">${esc(p.title)}</h2>
       <p class="desc">${esc(p.desc)}</p>
+      ${p.card ? `<dl class="row-facts"><div><dt>Result</dt><dd>${esc(p.card.result)}</dd></div><div><dt>Went wrong</dt><dd>${esc(p.card.fix)}</dd></div></dl>` : ''}
       <p class="meta">${statusPill(p.status)}<span class="tools">${p.tools.slice(0, 4).map(esc).join(' · ')}</span></p>
       <a class="pill" href="${root}work/${p.slug}.html" data-go>Learn more<span class="vh"> about ${esc(p.title)}</span><span class="pill-ar" aria-hidden="true">${ARROW}</span></a>
     </div>
@@ -118,7 +119,30 @@ function caseHead(p, page, root) {
       <div><dt>Tools</dt><dd>${p.tools.map(esc).join(' · ')}</dd></div>
     </dl>
   </div>
-</header>`;
+</header>${glance(p)}`;
+}
+
+function glance(p) {
+  const g = p.glance;
+  if (!g) return '';
+  const fixes = g.fixes.map(([w, f, label]) => `
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>${esc(w)}</p></div><span class="fx-ar" aria-hidden="true">${ARROW}</span><div class="fx-f"><span class="fx-k">${esc(label || 'The fix')}</span><p>${esc(f)}</p></div></li>`).join('');
+  return `
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>${esc(g.problem)}</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps">${g.approach.map((a) => `<li>${esc(a)}</li>`).join('')}</ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>${esc(g.result)}</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>${esc(g.fixTitle || 'What went wrong, and how I fixed it')}</h3>
+      <ol class="fixes">${fixes}
+      </ol>
+    </div>
+  </div>
+</section>`;
 }
 
 function caseNext(p, root) {
@@ -176,8 +200,11 @@ function walk(dir) {
     e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.html') ? [path.join(dir, e.name)] : []);
 }
 
-function bar(kind, root, withContact) {
-  const resume = `<a class="bar-link" href="${root}${site.resumePdf}" target="_blank" rel="noopener">Résumé</a>` + (withContact ? '<a class="bar-link" href="#contact">Contact</a>' : '');
+function bar(kind, root, withContact, rel) {
+  const about = rel === 'about.html'
+    ? '<a class="bar-link" href="#top" aria-current="page">About</a>'
+    : `<a class="bar-link" href="${root}about.html" data-go>About</a>`;
+  const resume = about + `<a class="bar-link" href="${root}${site.resumePdf}" target="_blank" rel="noopener">Résumé</a>` + (withContact ? '<a class="bar-link" href="#contact">Contact</a>' : '');
   if (kind === 'none') return '';
   if (kind === 'case') {
     return `<header class="bar"><div class="bar-in"><a class="back" href="${root}projects.html" data-go>${BACK}<span>Projects</span></a><a class="bar-name" href="${root}index.html" data-go>${esc(site.name)}</a><nav aria-label="Main">${resume}</nav></div><div class="progress" aria-hidden="true"></div></header>`;
@@ -209,7 +236,7 @@ for (const file of walk(pagesDir)) {
     ogImage: (project && project.og) || meta.og || 'og-home.jpg',
     footer: barKind !== 'none' && !meta.nofooter ? '1' : '',
   };
-  page.bar = bar(barKind, root, !!page.footer);
+  page.bar = bar(barKind, root, !!page.footer, rel);
   page.url = siteUrl ? `${siteUrl}/${isHome ? '' : rel}` : '';
   page.ogImageUrl = siteUrl ? `${siteUrl}/assets/media/${page.ogImage}` : `${root}assets/media/${page.ogImage}`;
   page.canonical = page.url ? `<link rel="canonical" href="${page.url}">\n<meta property="og:url" content="${page.url}">` : '';

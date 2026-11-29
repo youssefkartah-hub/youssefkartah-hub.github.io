@@ -4,6 +4,7 @@ A static portfolio site. No framework, no backend, no trackers.
 
 - **Home** (`index.html`): name, a short introduction, résumé and ways to connect. One scroll down is a single **Projects** button.
 - **Projects** (`projects.html`): all eight projects, each with a short description and a **Learn more** button.
+- **About** (`about.html`): background, how I work, where I've been, and life outside the lab.
 - **Eight case-study pages** (`work/<name>.html`), one per project.
 
 The finished site is the `docs/` folder.
@@ -26,6 +27,7 @@ Then open http://localhost:8000.
 | Project order, titles, one-paragraph descriptions, status | `content/projects.json` |
 | The home page text | `content/pages/index.html` |
 | The Projects list heading | `content/pages/projects.html` |
+| The About page | `content/pages/about.html` |
 | A case study | `content/pages/work/<name>.html` |
 | A drawing or chart | `content/figures/<name>.html` (inline SVG) |
 | Header, footer, page `<head>` | `templates/layout.html` |
@@ -61,7 +63,11 @@ empty to keep it off the site.
 file. Nothing needs rebuilding.
 
 **Edit a project card.** Each entry in `projects.json` has `title`, `headline`,
-`kind`, `status`, `desc`, `myPart`, `team`, `tools`, `media` and `result`. The
+`kind`, `status`, `desc`, `myPart`, `team`, `tools`, `media` and `result`.
+`glance` fills "The short version" at the top of the case study: `problem`,
+`approach` (a list), `result`, and `fixes`, a list of `[what went wrong, the fix,
+optional label]`; `fixTitle` renames that block. `card` holds the two short lines
+(`result`, `fix`) shown on the Projects list. The
 same entry feeds the Projects list, the header of the case study and the
 next-project link. `status.kind` is `progress` or `done`. `media` picks what
 shows beside the description: a `video` (plays on hover), an `image`, or a

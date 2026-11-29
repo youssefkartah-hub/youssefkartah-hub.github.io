@@ -21,7 +21,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="../assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,7 +30,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../about.html" data-go>About</a><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="main">
 
@@ -47,6 +47,23 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     </dl>
   </div>
 </header>
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>Build drones that fly themselves on my own budget: the right propulsion, battery and frame, a frame that is stiff without extra weight, and a hover that holds still.</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps"><li>Decide on paper before buying: one trade study across propulsion, battery and frame, because each constrains the others.</li><li>Change the shape before adding material, and check every iteration in FEA.</li><li>Tune from flight logs, not from how a flight felt, and keep a manual override on anything that flies itself.</li></ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>Fully autonomous waypoint missions on the mapping UAV, with its build cost cut 30%. A quadcopter frame at a safety factor of at least 1.5 at the arm root with no added mass (simulated), fit-checked on 3D prints.</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>What went wrong, and how I fixed it</h3>
+      <ol class="fixes">
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The quadcopter had a persistent oscillation in hover.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>I analyzed 12 flight logs and retuned the PID gains in Simulink. The oscillation was gone, and step-response overshoot dropped in test flights.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The early frame designs needed more margin at the arm root, and the easy fix, more material, means more weight to lift.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>Three iterations in SolidWorks, each checked in ANSYS Discovery, raised the margin to a safety factor of at least 1.5 while holding the mass.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="standing" aria-labelledby="standing-h">
   <div class="wrap">

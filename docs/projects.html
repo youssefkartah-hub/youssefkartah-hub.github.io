@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,14 +30,14 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="projects">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="bar-name" href="index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div></header>
+<header class="bar"><div class="bar-in"><a class="bar-name" href="index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="about.html" data-go>About</a><a class="bar-link" href="Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div></header>
 
 <main id="main">
 <header class="ph">
   <div class="wrap">
     <p class="kind">Selected work</p>
     <h1>Projects</h1>
-    <p class="lede">The hands-on hardware work comes first: composites, my own drones, the capstone and the internship. Then a race robot, two software projects and my school work. Select any of them for the full story: what I built, the decisions I made, and how I checked it.</p>
+    <p class="lede">The hands-on hardware work comes first: composites, my own drones, the capstone and the internship. Then a race robot, two software projects and my school work. Each one shows the result and one thing that went wrong. Select any of them for the full story: what I built, the decisions I made, how I checked it, and how I fixed what broke.</p>
   </div>
 </header>
 <div class="rows">
@@ -48,6 +48,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Student team · Structures &amp; Composites · Sep 2025 to present</p>
       <h2 id="p-rocket-labs">Nittany Rocket Labs</h2>
       <p class="desc">Structures and composites on Penn State's student rocketry team: manufacturable CAD, fit prototypes and stiffness and buckling checks for carbon-fiber airframe parts, built in a lab where safety and process come first.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>Team rocket Judith passed every IREC inspection and reached about 14,000 ft.</dd></div><div><dt>Went wrong</dt><dd>Blocked lab weeks went into tooling and inspection research, not rushed builds.</dd></div></dl>
       <p class="meta"><span class="status status-progress"><b>Ongoing</b> <span>since September 2025</span></span><span class="tools">SolidWorks · ANSYS Discovery · Composite layup · GD&amp;T</span></p>
       <a class="pill" href="work/rocket-labs.html" data-go>Learn more<span class="vh"> about Nittany Rocket Labs</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -61,6 +62,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Personal projects · Self-funded · Ongoing</p>
       <h2 id="p-uav-builds">Self-built drones</h2>
       <p class="desc">Three drones on my own time and money: a mapping aircraft that flies waypoint missions, a quadcopter frame tuned from its flight logs, and a thermal-imaging drone I am assembling now.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>Autonomous waypoint missions; build cost cut 30%.</dd></div><div><dt>Went wrong</dt><dd>A hover oscillation, removed by retuning the PID from 12 flight logs.</dd></div></dl>
       <p class="meta"><span class="status status-progress"><b>Ongoing</b> <span>third build in assembly</span></span><span class="tools">Pixhawk · Mission Planner · SolidWorks · ANSYS Discovery</span></p>
       <a class="pill" href="work/uav-builds.html" data-go>Learn more<span class="vh"> about Self-built drones</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -74,6 +76,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Senior capstone · AERSP 403A/B · Fall 2026 to Spring 2027</p>
       <h2 id="p-marv">M.A.R.V. capstone drone</h2>
       <p class="desc">Our senior capstone is a fully autonomous quadcopter built as a prototype for Mars sample return. It flies indoors with no GPS, finds a coded package among decoys, picks it up with a magnetic mechanism and flies a return path uploaded mid-flight. The payload mechanism is my main design piece.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>Payload mechanism done; PDR and CDR done.</dd></div><div><dt>Went wrong</dt><dd>A 0.2 mm magnet recess let the package press on plastic; v5.2 fixed it.</dd></div></dl>
       <p class="meta"><span class="status status-progress"><b>In progress</b> <span>PDR and CDR done; risk matrix and QR software under way</span></span><span class="tools">Onshape and CAD · FDM printing in PLA · Raspberry Pi 4 and Navio2 · ArduPilot</span></p>
       <a class="pill" href="work/marv.html" data-go>Learn more<span class="vh"> about M.A.R.V. capstone drone</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -87,6 +90,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Internship · Fluids &amp; Fuel Systems · Jun to Aug 2024</p>
       <h2 id="p-safran">Safran Aerosystems</h2>
       <p class="desc">A summer in production and test of aircraft fuel-system parts: standardizing test records, updating work instructions and compiling data packs for failed parts.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>≈3 min saved per test; ≈10 fewer repeat tests; 2 NCRs closed.</dd></div><div><dt>Went wrong</dt><dd>My own review: I should have documented more and asked for feedback more often.</dd></div></dl>
       <p class="meta"><span class="status status-done"><b>Completed</b> <span>Tiflet, Morocco</span></span><span class="tools">MATLAB · Excel · Work instructions · RCCA</span></p>
       <a class="pill" href="work/safran.html" data-go>Learn more<span class="vh"> about Safran Aerosystems</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -100,6 +104,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Course project · Team race · November 2026</p>
       <h2 id="p-line-follower">Line-following race robot</h2>
       <p class="desc">A race robot that follows a taped line, turns 180° at a wall without the library's turn command, and runs home against the robot in the next lane.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>A four-state program that raced hands-off on November 13.</dd></div><div><dt>Went wrong</dt><dd>The robot coasted 15–20° past the turn; the fix finishes the turn on the tape.</dd></div></dl>
       <p class="meta"><span class="status status-done"><b>Completed</b> <span>raced 13 November 2026</span></span><span class="tools">MicroPython · XRP robot kit · Feedback control · State machine</span></p>
       <a class="pill" href="work/line-follower.html" data-go>Learn more<span class="vh"> about Line-following race robot</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -113,6 +118,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Personal software · June to October 2026</p>
       <h2 id="p-sarah">SARAH</h2>
       <p class="desc">A dashboard on my laptop that runs my job search and daily routine from one screen. It began as a React job-feed prototype and grew into this: one Python server, one HTML page, 47 commits.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>Opened every morning; 47 commits in five months.</dd></div><div><dt>Went wrong</dt><dd>A bug that hid several applications at once, traced to how rows were keyed.</dd></div></dl>
       <p class="meta"><span class="status status-done"><b>In personal use</b> <span>runs on my laptop</span></span><span class="tools">Python · One HTML page · Notion API · Gmail and Calendar APIs</span></p>
       <a class="pill" href="work/sarah.html" data-go>Learn more<span class="vh"> about SARAH</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -126,6 +132,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Web app · Solo build · 2026</p>
       <h2 id="p-roomly">Roomly</h2>
       <p class="desc">A move-out marketplace for students. You photograph a room once, a vision model drafts a priced listing for every item, and buyers walk through the room in 3D.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>6 photos became 15 priced items; the full offer flow works.</dd></div><div><dt>Went wrong</dt><dd>Costed payments before building them: $0.87 kept on a $120 sale.</dd></div></dl>
       <p class="meta"><span class="status status-progress"><b>Working prototype</b> <span>demo accounts, no payments</span></span><span class="tools">Next.js 15 · React 19 · React Three Fiber · Claude vision</span></p>
       <a class="pill" href="work/roomly.html" data-go>Learn more<span class="vh"> about Roomly</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -139,6 +146,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
       <p class="row-kind">Coursework and independent study · 2025 to 2026</p>
       <h2 id="p-school-projects">School projects</h2>
       <p class="desc">A carbon-reinforced beam test, a transonic airfoil rebuilt from raw CFD data, an EV drag study and a root solver, each checked a second way.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>+30.5 ± 0.6% stiffness, measured; lift by two routes within 0.4%.</dd></div><div><dt>Went wrong</dt><dd>Two beam methods disagreed; I show the gap instead of hiding it.</dd></div></dl>
       <p class="meta"><span class="status status-done"><b>Completed</b> <span>one measured, three computed</span></span><span class="tools">ANSYS Fluent · Python · MATLAB · Uncertainty analysis</span></p>
       <a class="pill" href="work/school-projects.html" data-go>Learn more<span class="vh"> about School projects</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>

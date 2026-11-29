@@ -21,7 +21,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=c364de0c">
+<link rel="stylesheet" href="../assets/css/site.css?v=f6529e9e">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -30,7 +30,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <body class="case">
 <a class="skip" href="#main">Skip to content</a>
 <div class="curtain" aria-hidden="true"></div>
-<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
+<header class="bar"><div class="bar-in"><a class="back" href="../projects.html" data-go><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a><a class="bar-name" href="../index.html" data-go>Youssef Kartah</a><nav aria-label="Main"><a class="bar-link" href="../about.html" data-go>About</a><a class="bar-link" href="../Youssef_Kartah_Resume.pdf" target="_blank" rel="noopener">Résumé</a><a class="bar-link" href="#contact">Contact</a></nav></div><div class="progress" aria-hidden="true"></div></header>
 
 <main id="main">
 
@@ -47,6 +47,24 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     </dl>
   </div>
 </header>
+<section class="glance" aria-labelledby="gl-h">
+  <div class="wrap">
+    <h2 class="gl-label" id="gl-h">The short version</h2>
+    <div class="gl-grid">
+      <div class="gl"><h3><span class="gl-n">01</span>The problem</h3><p>Recover a 100 g package in one autonomous run of 300 s or less, indoors with no GPS, on a vehicle under 1 kg and $350. My piece: the mechanism that grabs it, and what carrying it does to the vehicle.</p></div>
+      <div class="gl"><h3><span class="gl-n">02</span>How I approached it</h3><ol class="gl-steps"><li>Budget mass and clearance before printing anything.</li><li>Start with the simplest mechanism that could work, a passive one, and add a servo only for a capability the simple one can't give.</li><li>Check what each change touches, and label estimates as estimates.</li></ol></div>
+      <div class="gl"><h3><span class="gl-n">03</span>What I got</h3><p>Payload mechanism done: a 36.3 g passive ratchet against an 80 g budget, then a servo winch with 150 mm of reach. Mass, CG and inertia for the empty and loaded vehicle at PDR. PDR and CDR done.</p></div>
+    </div>
+    <div class="gl-fix">
+      <h3><span class="gl-n">04</span>What went wrong, and how I fixed it</h3>
+      <ol class="fixes">
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>In v5.1 the magnet sat only 0.2 mm below its printed rim, so the package's steel plate pressed on plastic.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>v5.2 drops the magnet 3 mm, opening package-to-battery-tray clearance from 3.9 to about 6.7 mm. The cost: the rim no longer braces the package.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The earlier pickup left 1.7 mm to the battery tray and 1.3 mm to the camera.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>The v4 redesign opened those to 4.5 and 4.3 mm, at 36.3 g.</p></div></li>
+        <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The passive ratchet only works if the drone lands squarely on the package.</p></div><span class="fx-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span><div class="fx-f"><span class="fx-k">The fix</span><p>The v5 winch lowers the magnet 150 mm and winds it back into a self-centering dock.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
 <section class="standing track-sec" aria-labelledby="track-h">
   <div class="wrap">

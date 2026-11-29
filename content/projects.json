@@ -32,6 +32,32 @@
       "result": {
         "value": "Fit first",
         "text": "prototypes settle fit and clearance before any carbon is cut"
+      },
+      "glance": {
+        "problem": "Carbon-fiber airframe parts have to survive flight loads, stay light and be buildable with student tools, inside short lab windows and limited materials.",
+        "approach": [
+          "Settle fit and clearance in 3D-printed and laser-cut prototypes before any carbon is cut.",
+          "Trust an FEA result only after a simple panel or beam model agrees with a hand calculation.",
+          "Write down every design change, procedure and test result so the next build can repeat it."
+        ],
+        "result": "My part: manufacturable CAD, fit prototypes, and stiffness and buckling checks against deflection limits. Team result: our rocket, Judith, passed every inspection at IREC in June 2026 and launched to about 14,000 ft before a flight anomaly near the end of boost.",
+        "fixes": [
+          [
+            "There were stretches with no epoxy or mandrels, so no layups could happen.",
+            "We spent those weeks on tooling, rocket stands and inspection research instead of rushing a build.",
+            "What we did"
+          ],
+          [
+            "A composite part can look right and still hide a flaw, and our inspection was visual and dimensional.",
+            "I researched nondestructive evaluation methods and ran a cost and capability trade study for a new curing oven, as inputs to the team's decisions.",
+            "What I did"
+          ]
+        ],
+        "fixTitle": "What got in the way, and what we did about it"
+      },
+      "card": {
+        "result": "Team rocket Judith passed every IREC inspection and reached about 14,000 ft.",
+        "fix": "Blocked lab weeks went into tooling and inspection research, not rushed builds."
       }
     },
     {
@@ -71,6 +97,29 @@
       "result": {
         "value": "12 logs",
         "text": "of flight data behind the PID retune that removed a hover oscillation"
+      },
+      "glance": {
+        "problem": "Build drones that fly themselves on my own budget: the right propulsion, battery and frame, a frame that is stiff without extra weight, and a hover that holds still.",
+        "approach": [
+          "Decide on paper before buying: one trade study across propulsion, battery and frame, because each constrains the others.",
+          "Change the shape before adding material, and check every iteration in FEA.",
+          "Tune from flight logs, not from how a flight felt, and keep a manual override on anything that flies itself."
+        ],
+        "result": "Fully autonomous waypoint missions on the mapping UAV, with its build cost cut 30%. A quadcopter frame at a safety factor of at least 1.5 at the arm root with no added mass (simulated), fit-checked on 3D prints.",
+        "fixes": [
+          [
+            "The quadcopter had a persistent oscillation in hover.",
+            "I analyzed 12 flight logs and retuned the PID gains in Simulink. The oscillation was gone, and step-response overshoot dropped in test flights."
+          ],
+          [
+            "The early frame designs needed more margin at the arm root, and the easy fix, more material, means more weight to lift.",
+            "Three iterations in SolidWorks, each checked in ANSYS Discovery, raised the margin to a safety factor of at least 1.5 while holding the mass."
+          ]
+        ]
+      },
+      "card": {
+        "result": "Autonomous waypoint missions; build cost cut 30%.",
+        "fix": "A hover oscillation, removed by retuning the PID from 12 flight logs."
       }
     },
     {
@@ -107,6 +156,33 @@
       "result": {
         "value": "673.7 g",
         "text": "estimated vehicle mass against a 1 kg limit, from the design-review mass budget"
+      },
+      "glance": {
+        "problem": "Recover a 100 g package in one autonomous run of 300 s or less, indoors with no GPS, on a vehicle under 1 kg and $350. My piece: the mechanism that grabs it, and what carrying it does to the vehicle.",
+        "approach": [
+          "Budget mass and clearance before printing anything.",
+          "Start with the simplest mechanism that could work, a passive one, and add a servo only for a capability the simple one can't give.",
+          "Check what each change touches, and label estimates as estimates."
+        ],
+        "result": "Payload mechanism done: a 36.3 g passive ratchet against an 80 g budget, then a servo winch with 150 mm of reach. Mass, CG and inertia for the empty and loaded vehicle at PDR. PDR and CDR done.",
+        "fixes": [
+          [
+            "In v5.1 the magnet sat only 0.2 mm below its printed rim, so the package's steel plate pressed on plastic.",
+            "v5.2 drops the magnet 3 mm, opening package-to-battery-tray clearance from 3.9 to about 6.7 mm. The cost: the rim no longer braces the package."
+          ],
+          [
+            "The earlier pickup left 1.7 mm to the battery tray and 1.3 mm to the camera.",
+            "The v4 redesign opened those to 4.5 and 4.3 mm, at 36.3 g."
+          ],
+          [
+            "The passive ratchet only works if the drone lands squarely on the package.",
+            "The v5 winch lowers the magnet 150 mm and winds it back into a self-centering dock."
+          ]
+        ]
+      },
+      "card": {
+        "result": "Payload mechanism done; PDR and CDR done.",
+        "fix": "A 0.2 mm magnet recess let the package press on plastic; v5.2 fixed it."
       }
     },
     {
@@ -141,6 +217,37 @@
       "result": {
         "value": "≈3 min",
         "text": "of data entry saved on every test, 5 to 8%"
+      },
+      "glance": {
+        "problem": "Production tests on aircraft fuel-system parts were slowed by inconsistent records, repeat tests and nonconformance reports that stayed open.",
+        "approach": [
+          "Fix what touches every test first: the record format and the work instructions.",
+          "Get the evidence for a failed part to the people who decide, within 24 to 48 hours.",
+          "Make changes with the production staff who run the tests."
+        ],
+        "result": "About 3 minutes of data entry saved per test (5 to 8%) across about 110 tests on 6 part numbers, about 10 fewer repeat-test and hold tags, and data packs that helped close 2 nonconformance reports.",
+        "fixes": [
+          [
+            "I took a good amount of notes on my day-to-day work, but not in enough detail.",
+            "This portfolio is the follow-through: every number in it says where it came from.",
+            "Since then"
+          ],
+          [
+            "I received feedback many times, but went out of my way to ask my supervisor for it only three times.",
+            "Ask far more often, without waiting for it to come.",
+            "Next time"
+          ],
+          [
+            "I asked for extra responsibilities only from time to time.",
+            "Ask more often, to learn the work outside my own station.",
+            "Next time"
+          ]
+        ],
+        "fixTitle": "Where I fell short, from my own review"
+      },
+      "card": {
+        "result": "≈3 min saved per test; ≈10 fewer repeat tests; 2 NCRs closed.",
+        "fix": "My own review: I should have documented more and asked for feedback more often."
       }
     },
     {
@@ -178,6 +285,33 @@
       "result": {
         "value": "4 states",
         "text": "in a race program that ran hands-off in head-to-head races"
+      },
+      "glance": {
+        "problem": "Follow a taped line through an S-bend, turn 180° at a wall without the library's turn command, and race home with nobody touching the robot.",
+        "approach": [
+          "Build the controller one term at a time: bang-bang, then proportional, then integral, each fixing what the last one got wrong.",
+          "Give each sensor the job it is good at: line sensors to steer, the rangefinder to find the wall, the gyro for the turn.",
+          "Never act on a single reading: the wall has to show up several times in a row."
+        ],
+        "result": "A four-state program that ran the course hands-off in head-to-head races on race day, November 13, 2026.",
+        "fixes": [
+          [
+            "The robot keeps rotating 15 to 20 degrees after the motors stop, so a turn timed on the gyro alone overshoots.",
+            "Slow down before 180°, then creep until a line sensor finds the tape, ignoring the tape until about 150° so the outbound line isn't mistaken for the way home."
+          ],
+          [
+            "The rangefinder returns 65535 when it sees nothing and can catch the next lane's wall, so one bad reading could start the turn mid-track.",
+            "The program needs several readings in a row at 15 cm or less before it turns."
+          ],
+          [
+            "With one motor slightly weaker, a proportional controller settles beside the line instead of on it.",
+            "An integral term, clamped against wind-up and reset at every state change."
+          ]
+        ]
+      },
+      "card": {
+        "result": "A four-state program that raced hands-off on November 13.",
+        "fix": "The robot coasted 15–20° past the turn; the fix finishes the turn on the tape."
       }
     },
     {
@@ -211,6 +345,33 @@
       "result": {
         "value": "47 commits",
         "text": "in under five months, two files and 6,841 lines"
+      },
+      "glance": {
+        "problem": "Hundreds of applications, each with its own emails, dates and status. A spreadsheet could store them but couldn't tell me what to do next.",
+        "approach": [
+          "Score only the inputs I control: applications sent, follow-ups done.",
+          "Keep one source of truth: Notion holds the data and the dashboard reads it.",
+          "Reproduce a bug before touching it, and make the server allow what it needs and refuse the rest."
+        ],
+        "result": "A local dashboard I open every morning: one Python server, one HTML page and 47 commits in five months, with my pace against a daily goal of 10 applications and a follow-up list with emails ready to send.",
+        "fixes": [
+          [
+            "Archiving one application made several others disappear, because rows were identified by company and job title.",
+            "Rows are now keyed by their unique Notion page ID, with a read-only diagnostic script to check the data."
+          ],
+          [
+            "My own server would hand out key files to anyone who asked the right way: its blocklist missed encoded names and HEAD requests.",
+            "It now serves exactly one page, refuses cross-site requests and anything that isn't JSON, and can't be framed."
+          ],
+          [
+            "By September it measured many things I couldn't act on that day.",
+            "I rebuilt it around lead measures in one commit: 1,431 lines added and 828 removed."
+          ]
+        ]
+      },
+      "card": {
+        "result": "Opened every morning; 47 commits in five months.",
+        "fix": "A bug that hid several applications at once, traced to how rows were keyed."
       }
     },
     {
@@ -248,6 +409,35 @@
       "result": {
         "value": "6 → 15",
         "text": "photos of my own bedroom became priced items in one pass"
+      },
+      "glance": {
+        "problem": "Moving out means selling a dozen things in the last week of a lease: a dozen listings, a dozen chats and a dozen pickups.",
+        "approach": [
+          "Make the slowest step disappear: one capture of the room drafts every listing.",
+          "Let the AI draft and the seller decide: nothing goes live without approval.",
+          "Run the numbers before building a feature."
+        ],
+        "result": "A working prototype, recorded end to end: 6 photos of my own bedroom became 15 priced items, and a buyer can walk through the room in 3D and make an offer.",
+        "fixes": [
+          [
+            "An investor pushed for in-app payments, which looked like the obvious next feature.",
+            "The fees on a $120 sale left Roomly about $0.87, plus sales-tax and freight-damage liability, so I argued for in-person handoff instead.",
+            "What I did"
+          ],
+          [
+            "A room listing is a map to where someone sleeps.",
+            "Coordinates are rounded before they leave the server, listings show a nearby landmark, and the address is shared only once both sides agree."
+          ],
+          [
+            "A solo prototype needed shortcuts: a JSON-file database, message polling, plain-text passwords.",
+            "Each one is written down with what replaces it, so nobody builds on it by mistake.",
+            "What I did"
+          ]
+        ]
+      },
+      "card": {
+        "result": "6 photos became 15 priced items; the full offer flow works.",
+        "fix": "Costed payments before building them: $0.87 kept on a $120 sale."
       }
     },
     {
@@ -281,6 +471,34 @@
       "result": {
         "value": "+30.5 ± 0.6%",
         "text": "bending stiffness from carbon reinforcement, for 18.6% more weight"
+      },
+      "glance": {
+        "problem": "Coursework that ends in a number: a stiffness gain, a lift coefficient, a drag reduction, a minimum-drag speed. Each number has to survive a check.",
+        "approach": [
+          "Get every answer by a second, independent route.",
+          "Carry the uncertainty all the way to the final ratio.",
+          "Automate repeated work so the extra checks are affordable."
+        ],
+        "result": "+30.5 ± 0.6% beam stiffness for 18.6% more weight (measured); lift by two independent routes within 0.4% (calculated); about 12% lower drag on an EV body, checked on three meshes (simulated).",
+        "fixes": [
+          [
+            "The two beam methods disagree: strain gives +27 ± 2%, deflection +30.5 ± 0.6%, and the intervals miss by about 0.9 points.",
+            "I report the tighter result and show the gap, because something separates the two methods that the stated uncertainties don't cover.",
+            "How I report it"
+          ],
+          [
+            "Started near the bottom of the drag curve, Newton's method sends the next guess to a negative airspeed.",
+            "Our solver counts a run as a success only when the residual is met, so it reports a failure instead of a wrong answer."
+          ],
+          [
+            "Checking every trend on three meshes meant 21 CFD runs, each with 10 minutes of post-processing.",
+            "I scripted the post-processing in MATLAB: 3 minutes a run."
+          ]
+        ]
+      },
+      "card": {
+        "result": "+30.5 ± 0.6% stiffness, measured; lift by two routes within 0.4%.",
+        "fix": "Two beam methods disagreed; I show the gap instead of hiding it."
       }
     }
   ]
