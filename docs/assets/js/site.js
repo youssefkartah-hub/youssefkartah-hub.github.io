@@ -88,7 +88,7 @@
 
   /* ---------- reveal on scroll (the hidden state exists only when this script runs) ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
-    var targets = $$('.ph .wrap > *, .standing .wrap > *, .sec > *, .row-text, .row-media, .next-main, .foot .wrap > *, .gate-in > *');
+    var targets = $$('.ph .wrap > *, .standing .wrap > *, .sec > *, .row-text, .row-media, .next-main, .foot .wrap > *, .gate-in > *, .rv');
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
     }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
@@ -98,6 +98,14 @@
       el.classList.add('rv');
       io.observe(el);
     });
+    // anything still waiting when the visitor reaches the bottom is shown, so the last lines never stay hidden
+    var atEnd = function () {
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        targets.forEach(function (el) { el.classList.add('in'); io.unobserve(el); });
+        window.removeEventListener('scroll', atEnd);
+      }
+    };
+    window.addEventListener('scroll', atEnd, { passive: true });
   }
 
   /* ---------- project list: previews play while you hover (or while visible on touch) ---------- */
