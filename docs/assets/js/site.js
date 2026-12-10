@@ -451,6 +451,16 @@
   $$('[data-cad]').forEach(function (fig) {
     var btn = $('.cad-open', fig), note = $('.cad-note', fig);
     if (!btn) return;
+    if (location.protocol === 'file:') {
+      // browsers block module and model loading from files, so point the offline copy at the live page
+      if (note) {
+        var a = document.createElement('a');
+        a.href = 'https://youssefkartah-hub.github.io/work/marv.html#payload';
+        a.textContent = 'Turn the 3D model on the live site';
+        note.appendChild(a);
+      }
+      return;
+    }
     btn.hidden = false;
     btn.addEventListener('click', function () {
       var label = btn.innerHTML;
