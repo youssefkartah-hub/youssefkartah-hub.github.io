@@ -35,6 +35,7 @@ Then open http://localhost:8000.
 | Interactions | `docs/assets/js/site.js` |
 | Original photos | `media-src/` (not published) |
 | Published photos and video | `docs/assets/media/` |
+| The 3D payload model on the capstone page | `docs/assets/models/payload-winch.glb`, shown by `docs/assets/js/cad-viewer.js` |
 
 After any change in `content/` or `templates/`, rebuild:
 
@@ -51,7 +52,7 @@ if one is broken. Files in `docs/assets/` are edited in place and not generated.
 Projects appear in the order they are listed in `content/projects.json`, and
 the "next project" link at the bottom of each case study follows the same order.
 The current order is: Nittany Rocket Labs, self-built drones, the M.A.R.V.
-capstone, Safran, the line-following robot, SARAH, Roomly, school projects.
+capstone, Safran, the XRP robot (line race and black box), SARAH, Roomly, school projects.
 To reorder, move an entry up or down and rebuild.
 
 ## Common jobs
@@ -128,3 +129,9 @@ JavaScript turned off.
 
 Type: Archivo, self-hosted under the SIL Open Font License. The licence text is
 in `docs/assets/fonts/`.
+
+3D viewer: three.js 0.160.0 (MIT licence, text in `docs/assets/vendor/three/`).
+Only the capstone page loads it, and only when a reader presses "Open the 3D
+model". The four example modules beside it have their imports pointed at the
+local copy. The model file is the payload STEP converted to glTF, merged to one
+mesh per part (Y up, metres) so the parts can be moved by name.

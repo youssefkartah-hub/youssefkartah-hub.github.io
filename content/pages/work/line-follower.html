@@ -1,21 +1,21 @@
 <!--
-title: A line-following robot with a hand-written turn
-description: Case study. A four-state MicroPython race program for an XRP robot: proportional and integral line following, and a 180 degree turn built from the gyro and the line sensors because the library's turn command was banned.
-lede: A head-to-head race for class: follow a taped line through an S-bend, turn around at a wall, and get home before the robot in the next lane. The library's turn command was banned, so the 180° turn had to be written from raw sensor readings.
+title: An XRP robot: a line race, then a black box
+description: Two course projects on one XRP robot. A four-state MicroPython race program with a 180 degree turn built from the gyro and line sensors, then a flight data recorder that logs a whole mission on board at 50 Hz and rebuilds the run from the log alone.
+lede: Two course projects on the same small robot. In November it raced: follow a taped line through an S-bend, turn around at a wall without the library's turn command, and get home before the robot in the next lane. In December it became a black box: drive a route through a tape-and-box arena with nobody touching it, log everything on board, and rebuild the run from the log afterwards.
 -->
 {{case-head}}
 
 <section class="standing" aria-labelledby="standing-h">
   <div class="wrap">
-    <p class="label">Outcome · race day, 13 November 2026</p>
-    <h2 id="standing-h">We raced it head to head, hands off. The turn the rules made hard is the part worth reading about.</h2>
+    <p class="label">Outcome · November and December 2026</p>
+    <h2 id="standing-h">We raced it hands-off in November. In December it drove a mission on its own, logged it on board, and we rebuilt every run from the log.</h2>
     <ul>
-      <li><span class="big">1.5<small>m</small></span><p>of black tape with one S-bend, out and back</p></li>
-      <li><span class="big">180<small>°</small></span><p>turn built from gyro and line sensors, with no turn command</p></li>
-      <li><span class="big">≤ 15<small>cm</small></span><p>from the wall starts the turn, confirmed over several readings</p></li>
-      <li><span class="big">4<small>states</small></span><p>in the race program that ran the course on its own</p>{{ev tested}}</li>
+      <li><span class="big">180<small>°</small></span><p>race turn built from gyro and line sensors, with no turn command</p></li>
+      <li><span class="big">50<small>Hz</small></span><p>on-board log, 42 to 47 Hz measured on the robot</p>{{ev measured}}</li>
+      <li><span class="big">0.8<small>cm</small></span><p>error after a 40 cm square driven twice, on gyro heading; 10.9 cm on wheel encoders alone. End point read from video, ±2 cm</p>{{ev measured}}</li>
+      <li><span class="big">4<small>of 5</small></span><p>demo-day checks passed in the second trial; the run stopped short of home</p>{{ev tested}}</li>
     </ul>
-    <p class="open"><b>Not reproduced here:</b> the gains and lap times from our robot. Those live in the team repository.</p>
+    <p class="open"><b>Not on this page:</b> the race gains and lap times, which live in the team repository, and tape-measured end points for three complete black-box runs, which we did not record.</p>
   </div>
 </section>
 
@@ -24,12 +24,18 @@ lede: A head-to-head race for class: follow a taped line through an S-bend, turn
   <nav class="toc" aria-label="On this page">
     <p class="label">On this page</p>
     <ol>
-      <li><a href="#race">The race</a></li>
+      <li><a href="#race">Part 1: the race</a></li>
       <li><a href="#robot">The robot</a></li>
       <li><a href="#control">One number to steer by</a></li>
       <li><a href="#states">Four states</a></li>
       <li><a href="#turn">Decision: the turn</a></li>
       <li><a href="#faults">Two ways it could fail</a></li>
+      <li><a href="#blackbox">Part 2: the black box</a></li>
+      <li><a href="#logger">How it logs</a></li>
+      <li><a href="#flash">Saving froze the gyro</a></li>
+      <li><a href="#calibration">Which heading to trust</a></li>
+      <li><a href="#demo">Demo day</a></li>
+      <li><a href="#credit">Who did what</a></li>
       <li><a href="#lessons">What I took from it</a></li>
     </ol>
   </nav>
@@ -37,7 +43,7 @@ lede: A head-to-head race for class: follow a taped line through an S-bend, turn
   <div class="case-main">
 
   <section class="sec" id="race">
-    <p class="label"><b>01</b>The rules</p>
+    <p class="label"><b>01</b>Part 1 · The race</p>
     <h2>Out, around and back, with nobody touching the robot</h2>
     <div class="cols l-wide">
       <figure class="fig">
@@ -191,14 +197,220 @@ lede: A head-to-head race for class: follow a taped line through an S-bend, turn
     </figure>
   </section>
 
+
+  <section class="sec" id="blackbox">
+    <p class="label"><b>07</b>Part 2 · The black box</p>
+    <h2>A flight data recorder for a ground robot</h2>
+    <div class="prose">
+      <p>The final project for AERSP 424, in December, built on the same XRP. The robot drives a route through a tape-and-box arena with nobody touching it, writes everything it senses and does to its own flash memory with no cable attached, and afterwards the run is rebuilt from the log alone and checked against the arena's rules. The point is the same as an aircraft's black box: when something goes wrong, the record has to survive and say why.</p>
+    </div>
+    <div class="cols r-wide mid">
+      <figure class="fig" style="max-width:360px">
+        <div class="plate">
+          <video src="../assets/media/bb-run.mp4" poster="{{poster bb-run-poster.jpg}}" width="480" height="854" muted loop playsinline controls preload="none" aria-label="Filmed from above, the robot drives along a wooden table course with red, black and hatched tape strips and a gray box, turns at the far end and comes back toward its start"></video>
+          <button class="vbtn" type="button" data-state="paused" aria-label="Play video"><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z"/></svg><span>Play</span></button>
+        </div>
+        <figcaption class="plate-cap"><span>Fig. 4.6</span><span>A run on the Track 3 course, filmed December 4, 2026. Trimmed at both ends, no sound.</span><span>Video · 0:44</span></figcaption>
+      </figure>
+      <div>
+        <h3>The rules the log has to prove</h3>
+        <ul class="reqs" style="grid-template-columns:minmax(0,1fr);margin-block:12px 0">
+          <li><b class="t">Slow on black tape</b>Motor effort at 0.30 or less while either sensor is on tape C.</li>
+          <li><b class="t">Take a sample</b>Stop on the END tape (B) for at least 2 s, then log a sample.</li>
+          <li><b class="t">Don't hit things</b>Stop within 10 cm of an obstacle, seen by the sonar, and log it.</li>
+          <li><b class="t">Get home</b>Back on the home mark within 180 s.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="logger">
+    <p class="label"><b>08</b>Architecture</p>
+    <h2>One loop, every 20 ms, that never stops to save</h2>
+    <div class="prose">
+      <p>The library's blocking moves, like <code>drivetrain.straight()</code>, cannot log or watch the sonar while they run, so the robot uses its own controllers inside one fixed-rate loop. The mission is written as a generator: each step sets the command for one tick and hands control back, so the mission reads top to bottom while the loop keeps sampling, logging and enforcing the rules.</p>
+    </div>
+    <ol class="states">
+      <li><p class="st"><i>1</i>Sense</p><p>Encoders, gyro yaw, both reflectance sensors; the sonar every third tick, the battery every 25th.</p></li>
+      <li><p class="st"><i>2</i>Estimate</p><p>Position from encoder distance and gyro heading.</p></li>
+      <li><p class="st"><i>3</i>Classify</p><p>Which tape each sensor is on, debounced so a tape edge is not read as a zone.</p></li>
+      <li><p class="st"><i>4</i>Decide</p><p>Advance the mission one step.</p></li>
+      <li><p class="st"><i>5</i>Act</p><p>Safety layer last: an acceleration ramp, then the cap on tape C, so the logged effort is what the motors really got.</p></li>
+      <li><p class="st"><i>6</i>Log</p><p>One text line per sample, about 55 bytes.</p></li>
+      <li><p class="st"><i>7</i>Save</p><p>Write the buffered lines to flash only when it is safe (below).</p></li>
+      <li><p class="st"><i>8</i>Wait</p><p>For the next slot on a fixed 20 ms grid. A late sample runs at once and the grid does not slide; skipped slots are counted as dropped.</p></li>
+    </ol>
+    <div class="decision">
+      <p class="decision-h">How to store the record <span>Options</span></p>
+      <div class="opts">
+        <div class="opt">
+          <h3 class="opt-h">Binary records</h3>
+          <ul>
+            <li>About 30 bytes a sample instead of 55.</li>
+            <li class="con">A power cut mid-record needs sync bytes and framing to recover from.</li>
+            <li class="con">Unreadable without our own tools.</li>
+          </ul>
+        </div>
+        <div class="opt">
+          <h3 class="opt-h">One text line per sample <em>Chosen</em></h3>
+          <ul>
+            <li>A reset can only cut the file at or inside one line; the reader drops that line and keeps the rest.</li>
+            <li>Readable in any editor, and it survives any file-copy tool.</li>
+            <li class="con">About twice the size.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="why"><b>Why the size didn't matter:</b> our logs ran at 2.1 to 2.6 kB/s, so a full 180 s run needs 380 to 470 kB, and the robot had 14 MB free. Every run gets a new file, a header with the calibration used, and a footer at the end. It paid off on demo day: both runs were cut short with no footer, and both logs were recovered in full up to the last save.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="flash">
+    <p class="label"><b>09</b>Finding on the real robot</p>
+    <h2>Saving to flash froze the gyro</h2>
+    <div class="prose">
+      <p>The XRP's chip runs its program out of the same flash it writes the log to, so every write stalls it. On the robot a save took 80 to 390 ms, not the 60 ms the simulator assumed, and the library's background gyro integration stopped with it. Any rotation during a save was simply lost from the heading, up to 21° in one save during a turn.</p>
+      <p>We found it in the first 30 s driving test: a save landed in the middle of the first 180° turn, and every leg after it was driven on a diagonal. The simulator could not have shown it, because it never modelled the gyro freezing.</p>
+    </div>
+    <div class="decision">
+      <p class="decision-h">When to save <span>Before and after the fix</span></p>
+      <div class="opts">
+        <div class="opt">
+          <h3 class="opt-h">Whenever the buffer is due</h3>
+          <ul>
+            <li>Simple, and the buffer never grows large.</li>
+            <li class="con">A save can land mid-turn, and the turn it hides is gone for good.</li>
+          </ul>
+        </div>
+        <div class="opt">
+          <h3 class="opt-h">Only when it can't hurt <em>Chosen</em></h3>
+          <ul>
+            <li>Save when the robot is stopped, at most every 0.8 s.</li>
+            <li>If nothing has been saved for 3 s, also save while driving straight on plain floor with nothing within 30 cm. Never mid-turn, on tape, or near an obstacle.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Logger results before and after the fix">
+      <table class="data">
+        <caption>30 s driving test on the robot {{ev measured}}</caption>
+        <thead><tr><th scope="col">Log</th><th scope="col" class="n">Average rate</th><th scope="col" class="n">Saves</th><th scope="col" class="n">Dropped samples</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Before the fix</th><td class="n">42.4 Hz</td><td class="n">26</td><td class="n">228</td></tr>
+          <tr><th scope="row">After the fix</th><td class="n hi">47.1 Hz</td><td class="n hi">5</td><td class="n hi">88</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">After the fix, all five saves happened while the robot was stopped, and the gyro and encoders each moved 0.0° during them. What is left: two or three overdue saves per demo run while driving straight, up to 387 ms each. At the measured 17 to 25 cm/s the robot then drives 6 to 9 cm on its last command.</p>
+  </section>
+
+  <section class="sec" id="calibration">
+    <p class="label"><b>10</b>Calibration</p>
+    <h2>Which heading to trust: the wheels or the gyro?</h2>
+    <div class="prose">
+      <p>Every constant came from a run on the robot, in order, because each feeds the next.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Calibration results">
+      <table class="data stack">
+        <thead><tr><th scope="col">Constant</th><th scope="col">How we got it</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Gyro bias</th><td class="txt" data-label="How we got it">30 s standing still; slope of a straight-line fit of yaw against time.</td><td class="txt" data-label="Result">0.00208 °/s</td></tr>
+          <tr><th scope="row">Wheel diameter</th><td class="txt" data-label="How we got it">Two straight runs of about a metre, measured with a ruler, against wheel turns.</td><td class="txt" data-label="Result">6.092 cm, ±0.5%</td></tr>
+          <tr><th scope="row">Track width</th><td class="txt" data-label="How we got it">Five spins in place, 1800° by gyro, against the difference in wheel travel.</td><td class="txt" data-label="Result">16.25 cm; the 15.5 cm placeholder was 4.8% too small</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols mid">
+      <figure class="fig">
+        <div class="plate pad">{{include figures/bb-square.html}}</div>
+        <figcaption class="plate-cap"><span>Fig. 4.7</span><span>Where each estimate thought the robot ended after a 40 cm square, driven twice, and where it really ended.</span><span>{{ev measured}} · truth from video</span></figcaption>
+      </figure>
+      <div class="prose">
+        <h3>The gyro wins, by about ten times</h3>
+        <p>Over the two laps, about 720° of turning, the encoder heading fell 15.6° behind the gyro. The wheels slip a little in every corner and the encoders cannot see slip; the gyro measures rotation directly. A heading error bends every centimetre driven after it, so the encoder error grows with distance and with every turn.</p>
+        <p>So the robot navigates on encoder distance and gyro heading. The measured end point was read off the video of the run, so it is good to about 2 cm.</p>
+      </div>
+    </div>
+    <figure class="fig">
+      <div class="plate">{{pic src="bb-heading.png" alt="Two plots against time for the second demo run. Top: heading from the encoders and from the gyro, nearly on top of each other, between about minus 50 and 240 degrees. Bottom: the gyro minus encoder difference, growing in steps at the turns to about 10 degrees, then dropping back near 2 degrees" sizes="(min-width: 1100px) 62vw, 100vw"}}</div>
+      <figcaption class="plate-cap"><span>Fig. 4.8</span><span>The same comparison on demo day: the gap between the two headings grows at the turns.</span><span>Plot from our log · {{ev measured}}</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="demo">
+    <p class="label"><b>11</b>Demo day</p>
+    <h2>Two trials on Track 3, checked from the logs alone</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Demo-day rule checks">
+      <table class="data stack">
+        <caption>What our analysis script found in each log {{ev tested}}</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Trial 1</th><th scope="col">Trial 2</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Effort ≤ 0.30 on tape C</th><td class="txt" data-label="Trial 1">Pass: max 0.27</td><td class="txt" data-label="Trial 2">Pass: max 0.23</td></tr>
+          <tr><th scope="row">Stop ≥ 2 s on B, then sample</th><td class="txt" data-label="Trial 1"><b>Fail:</b> the sonar stopped it at the wall short of the END tape; it sampled for 2.1 s, but not on B</td><td class="txt" data-label="Trial 2">Pass: 2.12 s on B</td></tr>
+          <tr><th scope="row">Sonar stop at ≤ 10 cm, logged</th><td class="txt" data-label="Trial 1">Pass: 2 stops</td><td class="txt" data-label="Trial 2">Pass: 2 stops</td></tr>
+          <tr><th scope="row">Run time ≤ 180 s</th><td class="txt" data-label="Trial 1">Pass: 44.4 s</td><td class="txt" data-label="Trial 2">Pass: 44.7 s</td></tr>
+          <tr><th scope="row">Back at home</th><td class="txt" data-label="Trial 1"><b>Not reached</b></td><td class="txt" data-label="Trial 2"><b>Not reached:</b> stopped about 13 cm out</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="fig">
+      <div class="plate">{{pic src="bb-trajectory.png" alt="Top view of the Track 3 arena in centimetres with home, checkpoint strips CP1 and CP2, tape C, the END zone B and waypoints W1 to W4. The planned route, the encoder-only path and the encoder-plus-gyro path are drawn out to W4 and back; the encoder-only path drifts below the others" sizes="(min-width: 1100px) 62vw, 100vw"}}</div>
+      <figcaption class="plate-cap"><span>Fig. 4.9</span><span>Trial 2 rebuilt from its log: the planned route, and the path estimated with and without the gyro.</span><span>Plot from our log · {{ev measured}}</span></figcaption>
+    </figure>
+    <div class="gl-fix" style="margin-top:clamp(28px,4vw,48px)">
+    <h3>What went wrong on demo day</h3>
+    <ol class="fixes">
+      <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>Neither run got home. Both times the sonar read 10 cm or less near home, the robot started an avoidance move, and the run was cut there.</p></div><span class="fx-ar" aria-hidden="true">{{arrow}}</span><div class="fx-f"><span class="fx-k">What held up</span><p>Both logs had no footer and still loaded in full, which is what the format was built for. What is still unsolved: an avoidance move that starts close to home.</p></div></li>
+      <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>The infrared line sensors barely see colour. On Track 3 the red and hatched tapes read only 0.014 to 0.029 apart, so a tape edge and a corner were logged as false checkpoints.</p></div><span class="fx-ar" aria-hidden="true">{{arrow}}</span><div class="fx-f"><span class="fx-k">The fix</span><p>The robot looks for B only on the last outbound leg, needs 1.5 cm of travel on it before stopping, and warns at the start when two tape levels are too close. A matte floor and tapes that differ in infrared brightness would fix it properly.</p></div></li>
+      <li><div class="fx-w"><span class="fx-k">What went wrong</span><p>In trial 2 the first turn timed out 6.6° short: at minimum effort, on batteries sagging to 4.9 V, one wheel barely turned.</p></div><span class="fx-ar" aria-hidden="true">{{arrow}}</span><div class="fx-f"><span class="fx-k">What saved it</span><p>Heading hold on the first leg corrected the error during the run. In tuning, stalling turns like this had gone away with fresh batteries.</p></div></li>
+    </ol>
+    </div>
+    <h3>Everything we tuned on the robot</h3>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tuning on the real robot">
+      <table class="data stack">
+        <thead><tr><th scope="col">Problem seen</th><th scope="col">Cause, from the logs</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">First turn ended on a diagonal</th><td class="txt" data-label="Cause">A save during the turn froze the gyro integration</td><td class="txt" data-label="Change">Save only while stopped</td></tr>
+          <tr><th scope="row">Turns overshot about 20° and oscillated</th><td class="txt" data-label="Cause">Minimum effort too high for fresh batteries</td><td class="txt" data-label="Change">Turn gain 0.006, effort between 0.20 and 0.30, 2° tolerance</td></tr>
+          <tr><th scope="row">Circled around each target</th><td class="txt" data-label="Cause">Close to a point, a few cm of drift looks like a large angle</td><td class="txt" data-label="Change">Stop steering inside 15 cm instead of 6</td></tr>
+          <tr><th scope="row">Drifted at the ends of legs</th><td class="txt" data-label="Cause">Too fast, plus coasting and blind time</td><td class="txt" data-label="Change">Drive effort 0.40 → 0.30, stronger heading hold</td></tr>
+          <tr><th scope="row">Overshot the home mark</th><td class="txt" data-label="Cause">Coasted 2 to 4.5 cm after stopping</td><td class="txt" data-label="Change">Motor brakes on, stop 1.5 cm early, slow over the last 20 cm</td></tr>
+          <tr><th scope="row">Stopped on C thinking it was B</th><td class="txt" data-label="Cause">Coloured tapes nearly invisible to the IR sensor</td><td class="txt" data-label="Change">Reject B after a C reading, slow approach, tape-level warning</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>In simulation:</b> with the original code and placeholder calibration, 20 seeds on each of three layouts gave no collisions and no rule failures, and the gyro estimator came home within 1.0 to 2.6 cm on average against 8.1 to 19.7 cm on encoders alone {{ev simulated "Simulation"}}. The simulator's robot dimensions are guesses, and it did not model the gyro freezing, so these numbers are not robot results.</p>
+  </section>
+
+  <section class="sec" id="credit">
+    <p class="label"><b>12</b>Who did what</p>
+    <h2>A group of two, and how AI was used</h2>
+    <div class="prose">
+      <p>The black box was a two-person project, and the contribution was equal. I produced the initial code with Claude, Anthropic's AI model, working from the assignment and the course lectures: the robot program, the PC tools that read and analyse the logs, and a simulator to run it in. I ran it in the simulator; my teammate ran it on the XRP. We both tested it, filmed the runs, found where it failed and documented it, and worked with Claude again to debug and improve it.</p>
+      <p>What came from us: the practice arena we built, every calibration run, the demo-day trials, and each finding on this page, from the frozen gyro to the tapes the sensor could not tell apart. Those came from our runs, our logs and our videos.</p>
+    </div>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Known limits">
+      <table class="data stack">
+        <thead><tr><th scope="col">Limit</th><th scope="col">What it means</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Three measured runs</th><td class="txt" data-label="What it means">The assignment asked for three complete runs with the end point measured by tape. We did not record them, so there is no measured return error.</td></tr>
+          <tr><th scope="row">Square-test truth</th><td class="txt" data-label="What it means">Read from video, good to about 2 cm.</td></tr>
+          <tr><th scope="row">Tape spreads</th><td class="txt" data-label="What it means">The demo-day sensor spreads were not recorded, and readings taken standing still understate the spread while driving.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section class="sec" id="lessons">
-    <p class="label"><b>07</b>What I took from it</p>
-    <h2>Four things a 1.5 m line taught me</h2>
+    <p class="label"><b>13</b>What I took from it</p>
+    <h2>Seven things one small robot taught me</h2>
     <ol class="lessons">
       <li><b>Earn each term.</b>Bang-bang first, then proportional, then integral. Each step fixes one thing I could see the last one get wrong.</li>
       <li><b>Every sensor fails in its own way.</b>The gyro drifts, the rangefinder glitches, the line sensors go blind in a turn. The program is mostly about which one to trust when.</li>
       <li><b>A gain is only right at one speed.</b>The setting that is smooth at one base speed oscillates at a higher one. Faster means tuning again.</li>
       <li><b>The demo is the test.</b>Code that runs on the bench and code that survives a start with hands off are two different things.</li>
+      <li><b>The simulator only knows what you told it.</b>It assumed a 60 ms save and a gyro that keeps counting. The robot took up to 390 ms and lost the turn. Only a real run could find that.</li>
+      <li><b>A sensor sees its own spectrum.</b>Tapes that look nothing alike to me read almost the same in infrared. Check the levels on the real floor before trusting a classifier.</li>
+      <li><b>Build the record to survive the failure.</b>Both demo runs were cut short, and both logs still told us what happened, because the format expected to be cut.</li>
     </ol>
   </section>
 

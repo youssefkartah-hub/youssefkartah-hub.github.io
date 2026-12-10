@@ -5,14 +5,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Projects · Youssef Kartah</title>
-<meta name="description" content="Eight projects by Youssef Kartah: composite structures, self-built drones, an autonomous capstone drone, an aerospace internship, a race robot, two software projects and coursework.">
+<meta name="description" content="Eight projects by Youssef Kartah: composite structures, self-built drones, an autonomous capstone drone, an aerospace internship, a robot that raced and then logged its own runs, two software projects and coursework.">
 
 <link rel="canonical" href="https://youssefkartah-hub.github.io/projects.html">
 <meta property="og:url" content="https://youssefkartah-hub.github.io/projects.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Youssef Kartah">
 <meta property="og:title" content="Projects">
-<meta property="og:description" content="Eight projects by Youssef Kartah: composite structures, self-built drones, an autonomous capstone drone, an aerospace internship, a race robot, two software projects and coursework.">
+<meta property="og:description" content="Eight projects by Youssef Kartah: composite structures, self-built drones, an autonomous capstone drone, an aerospace internship, a robot that raced and then logged its own runs, two software projects and coursework.">
 <meta property="og:image" content="https://youssefkartah-hub.github.io/assets/media/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-expanded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=f6529e9e">
+<link rel="stylesheet" href="assets/css/site.css?v=b3b29c5a">
 <script>
 document.documentElement.className = 'js';
 try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); document.documentElement.classList.add('arriving'); } } catch (e) {}
@@ -37,7 +37,7 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
   <div class="wrap">
     <p class="kind">Selected work</p>
     <h1>Projects</h1>
-    <p class="lede">The hands-on hardware work comes first: composites, my own drones, the capstone and the internship. Then a race robot, two software projects and my school work. Each one shows the result and one thing that went wrong. Select any of them for the full story: what I built, the decisions I made, how I checked it, and how I fixed what broke.</p>
+    <p class="lede">The hands-on hardware work comes first: composites, my own drones, the capstone and the internship. Then a small robot in two projects, two software projects and my school work. Each one shows the result and one thing that went wrong. Select any of them for the full story: what I built, the decisions I made, how I checked it, and how I fixed what broke.</p>
   </div>
 </header>
 <div class="rows">
@@ -75,12 +75,12 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
     <div class="row-text">
       <p class="row-kind">Senior capstone · AERSP 403A/B · Fall 2026 to Spring 2027</p>
       <h2 id="p-marv">M.A.R.V. capstone drone</h2>
-      <p class="desc">Our senior capstone is a fully autonomous quadcopter built as a prototype for Mars sample return. It flies indoors with no GPS, finds a coded package among decoys, picks it up with a magnetic mechanism and flies a return path uploaded mid-flight. The payload mechanism is my main design piece.</p>
-      <dl class="row-facts"><div><dt>Result</dt><dd>Payload mechanism done; PDR and CDR done.</dd></div><div><dt>Went wrong</dt><dd>A 0.2 mm magnet recess let the package press on plastic; v5.2 fixed it.</dd></div></dl>
-      <p class="meta"><span class="status status-progress"><b>In progress</b> <span>PDR and CDR done; risk matrix and QR software under way</span></span><span class="tools">Onshape and CAD · FDM printing in PLA · Raspberry Pi 4 and Navio2 · ArduPilot</span></p>
+      <p class="desc">Our senior capstone is a fully autonomous quadcopter built as a prototype for Mars sample return. It flies indoors with no GPS, finds a package by its AprilTag among decoys, picks it up with a magnetic mechanism and flies a return route uploaded mid-flight. The payload mechanism is my main design piece.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>CDR done; the full mission flies in simulation.</dd></div><div><dt>Went wrong</dt><dd>A 0.2 mm magnet recess let the package press on plastic; v5.2 fixed it.</dd></div></dl>
+      <p class="meta"><span class="status status-progress"><b>In progress</b> <span>CDR done December 2026; camera tests now, first flights spring 2027</span></span><span class="tools">Onshape and CAD · FDM printing in PLA and PLA-CF · FEA · Raspberry Pi 4 and Navio2</span></p>
       <a class="pill" href="work/marv.html" data-go>Learn more<span class="vh"> about M.A.R.V. capstone drone</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
-    <div class="row-media contain"><img src="assets/media/marv-cad-1440.webp" srcset="assets/media/marv-cad-720.webp 720w, assets/media/marv-cad-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 100vw" width="1440" height="841" alt="3D CAD model of the M.A.R.V. quadcopter in color: four motors with blue seven-inch propellers on a black carbon-fiber frame, the flight computer stacked on top, four landing legs, and the purple magnetic payload grabber hanging underneath" loading="lazy" decoding="async"></div>
+    <div class="row-media contain"><img src="assets/media/marv-cdr-iso-1440.webp" srcset="assets/media/marv-cdr-iso-720.webp 720w, assets/media/marv-cdr-iso-1440.webp 1440w" sizes="(min-width: 900px) 42vw, 100vw" width="1440" height="900" alt="3D render of the M.A.R.V. quadcopter at its critical design review: four motors with translucent propeller discs on a dark 3D-printed X frame, the green flight computer on top, angled landing legs, a yellow battery and a pale blue package held under the centre" loading="lazy" decoding="async"></div>
   </div>
 </article>
 
@@ -101,12 +101,12 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 <article class="row" aria-labelledby="p-line-follower">
   <div class="row-in">
     <div class="row-text">
-      <p class="row-kind">Course project · Team race · November 2026</p>
-      <h2 id="p-line-follower">Line-following race robot</h2>
-      <p class="desc">A race robot that follows a taped line, turns 180° at a wall without the library's turn command, and runs home against the robot in the next lane.</p>
-      <dl class="row-facts"><div><dt>Result</dt><dd>A four-state program that raced hands-off on November 13.</dd></div><div><dt>Went wrong</dt><dd>The robot coasted 15–20° past the turn; the fix finishes the turn on the tape.</dd></div></dl>
-      <p class="meta"><span class="status status-done"><b>Completed</b> <span>raced 13 November 2026</span></span><span class="tools">MicroPython · XRP robot kit · Feedback control · State machine</span></p>
-      <a class="pill" href="work/line-follower.html" data-go>Learn more<span class="vh"> about Line-following race robot</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
+      <p class="row-kind">Course projects · Team work · Nov to Dec 2026</p>
+      <h2 id="p-line-follower">XRP robot: line race and black box</h2>
+      <p class="desc">One small robot, two course projects. First a race: follow a taped line, turn 180° at a wall without the library's turn command, and beat the robot in the next lane. Then a black box: drive a route through a tape-and-box arena with nobody touching it, log everything on board at 50 Hz, and rebuild the run from the log alone.</p>
+      <dl class="row-facts"><div><dt>Result</dt><dd>Raced hands-off; then a black box that rebuilt its own runs.</dd></div><div><dt>Went wrong</dt><dd>Saving the log froze the gyro mid-turn; now it saves only when stopped.</dd></div></dl>
+      <p class="meta"><span class="status status-done"><b>Completed</b> <span>raced November 13; black-box demo December 2026</span></span><span class="tools">MicroPython · XRP robot kit · Feedback control · State machine</span></p>
+      <a class="pill" href="work/line-follower.html" data-go>Learn more<span class="vh"> about XRP robot: line race and black box</span><span class="pill-ar" aria-hidden="true"><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <div class="row-media"><video src="assets/media/lf-race.mp4" poster="assets/media/lf-race-poster-960.webp" width="960" height="496" muted loop playsinline preload="none" data-preview aria-label="Two robots racing in parallel lanes on a table, out along the tape, around at the wall and back"></video></div>
   </div>
@@ -205,6 +205,6 @@ try { if (sessionStorage.getItem('go')) { sessionStorage.removeItem('go'); docum
 </footer>
 
 
-<script src="assets/js/site.js?v=562c6d2b" defer></script>
+<script src="assets/js/site.js?v=e5528b90" defer></script>
 </body>
 </html>

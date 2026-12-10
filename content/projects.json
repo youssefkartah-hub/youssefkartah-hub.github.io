@@ -134,37 +134,38 @@
       "status": {
         "kind": "progress",
         "label": "In progress",
-        "detail": "PDR and CDR done; risk matrix and QR software under way"
+        "detail": "CDR done December 2026; camera tests now, first flights spring 2027"
       },
-      "desc": "Our senior capstone is a fully autonomous quadcopter built as a prototype for Mars sample return. It flies indoors with no GPS, finds a coded package among decoys, picks it up with a magnetic mechanism and flies a return path uploaded mid-flight. The payload mechanism is my main design piece.",
-      "myPart": "Structures and software on a team of four. I designed the payload mechanism and produced the mass, centre-of-gravity and inertia analysis.",
+      "desc": "Our senior capstone is a fully autonomous quadcopter built as a prototype for Mars sample return. It flies indoors with no GPS, finds a package by its AprilTag among decoys, picks it up with a magnetic mechanism and flies a return route uploaded mid-flight. The payload mechanism is my main design piece.",
+      "myPart": "Structures and software on a team of four. I designed the payload mechanism and produced the PDR mass, centre-of-gravity and inertia analysis.",
       "team": "Team of 4. Every subsystem has an owner; I name which parts are mine.",
       "tools": [
         "Onshape and CAD",
-        "FDM printing in PLA",
+        "FDM printing in PLA and PLA-CF",
+        "FEA",
         "Raspberry Pi 4 and Navio2",
-        "ArduPilot",
-        "OptiTrack MOCAP"
+        "PACE simulator",
+        "AprilTag vision"
       ],
       "media": {
         "type": "image",
-        "src": "marv-cad.png",
+        "src": "marv-cdr-iso.png",
         "fit": "contain",
-        "alt": "3D CAD model of the M.A.R.V. quadcopter in color: four motors with blue seven-inch propellers on a black carbon-fiber frame, the flight computer stacked on top, four landing legs, and the purple magnetic payload grabber hanging underneath"
+        "alt": "3D render of the M.A.R.V. quadcopter at its critical design review: four motors with translucent propeller discs on a dark 3D-printed X frame, the green flight computer on top, angled landing legs, a yellow battery and a pale blue package held under the centre"
       },
       "og": "og-marv.jpg",
       "result": {
-        "value": "673.7 g",
-        "text": "estimated vehicle mass against a 1 kg limit, from the design-review mass budget"
+        "value": "648 g",
+        "text": "estimated takeoff mass with reserve at CDR, under our 700 g target and the 1 kg limit"
       },
       "glance": {
-        "problem": "Recover a 100 g package in one autonomous run of 300 s or less, indoors with no GPS, on a vehicle under 1 kg and $350. My piece: the mechanism that grabs it, and what carrying it does to the vehicle.",
+        "problem": "Recover a 100 g package in one autonomous run of 300 s or less, indoors with no GPS, on a vehicle under 1 kg and $350 (our own target: 700 g). My piece: the mechanism that grabs it, and what carrying it does to the vehicle.",
         "approach": [
           "Budget mass and clearance before printing anything.",
           "Start with the simplest mechanism that could work, a passive one, and add a servo only for a capability the simple one can't give.",
-          "Check what each change touches, and label estimates as estimates."
+          "Redo the analysis when the vehicle changes, and label estimates and simulations as what they are."
         ],
-        "result": "Payload mechanism done: a 36.3 g passive ratchet against an 80 g budget, then a servo winch with 150 mm of reach. Mass, CG and inertia for the empty and loaded vehicle at PDR. PDR and CDR done.",
+        "result": "Two payload designs and a revision, with my CAD model on the page. Mass, CG and inertia empty and loaded. At the December CDR: a 648 g printed-frame design, the whole mission flying in simulation, and camera tests under way. First flights are planned for spring 2027.",
         "fixes": [
           [
             "In v5.1 the magnet sat only 0.2 mm below its printed rim, so the package's steel plate pressed on plastic.",
@@ -181,7 +182,7 @@
         ]
       },
       "card": {
-        "result": "Payload mechanism done; PDR and CDR done.",
+        "result": "CDR done; the full mission flies in simulation.",
         "fix": "A 0.2 mm magnet recess let the package press on plastic; v5.2 fixed it."
       }
     },
@@ -252,26 +253,29 @@
     },
     {
       "slug": "line-follower",
-      "title": "Line-following race robot",
-      "headline": "A line-following robot with a hand-written turn",
+      "title": "XRP robot: line race and black box",
+      "headline": "An XRP robot: a line race, then a black box",
       "kind": [
-        "Course project",
-        "Team race",
-        "November 2026"
+        "Course projects",
+        "Team work",
+        "Nov to Dec 2026"
       ],
       "status": {
         "kind": "done",
         "label": "Completed",
-        "detail": "raced 13 November 2026"
+        "detail": "raced November 13; black-box demo December 2026"
       },
-      "desc": "A race robot that follows a taped line, turns 180° at a wall without the library's turn command, and runs home against the robot in the next lane.",
-      "myPart": "I worked on the race program and its tuning with my team.",
-      "team": "Course team. The robot is an XRP kit; the program is ours.",
+      "desc": "One small robot, two course projects. First a race: follow a taped line, turn 180° at a wall without the library's turn command, and beat the robot in the next lane. Then a black box: drive a route through a tape-and-box arena with nobody touching it, log everything on board at 50 Hz, and rebuild the run from the log alone.",
+      "myPart": "Race: the program and its tuning, with my team. Black box: a group of two with equal shares. I produced the initial code with Claude and ran it in simulation, my teammate ran it on the robot, and we tested, filmed and debugged it together.",
+      "team": "Course teams. The robot is an XRP kit; the programs, tests and findings are ours.",
       "tools": [
         "MicroPython",
         "XRP robot kit",
         "Feedback control",
-        "State machine"
+        "State machine",
+        "On-board data logging",
+        "Sensor calibration",
+        "Python log analysis"
       ],
       "media": {
         "type": "video",
@@ -283,20 +287,21 @@
       },
       "og": "og-line-follower.jpg",
       "result": {
-        "value": "4 states",
-        "text": "in a race program that ran hands-off in head-to-head races"
+        "value": "0.8 cm",
+        "text": "end-point error after a 40 cm square driven twice using gyro heading, against 10.9 cm on wheel encoders alone"
       },
       "glance": {
-        "problem": "Follow a taped line through an S-bend, turn 180° at a wall without the library's turn command, and race home with nobody touching the robot.",
+        "problem": "First, race a line-following robot hands-off, with a 180° turn written without the library's turn command. Then turn the same robot into a black box: drive an arena on its own, log everything on board, and prove from the log alone which rules it met.",
         "approach": [
-          "Build the controller one term at a time: bang-bang, then proportional, then integral, each fixing what the last one got wrong.",
-          "Give each sensor the job it is good at: line sensors to steer, the rangefinder to find the wall, the gyro for the turn.",
-          "Never act on a single reading: the wall has to show up several times in a row."
+          "Build the controller one term at a time, each fixing what the last one got wrong.",
+          "Give each sensor the job it is good at, and never act on a single reading.",
+          "Make the record survive failure: one text line per sample, saved only when saving can't hurt.",
+          "Calibrate every constant on the robot itself, and compare estimators against measured ground truth."
         ],
-        "result": "A four-state program that ran the course hands-off in head-to-head races on race day, November 13, 2026.",
+        "result": "A four-state program that raced hands-off on November 13, 2026. In December, a 50 Hz on-board logger whose logs survived two cut-short demo runs, a gyro-based estimate that closed a square to 0.8 cm against 10.9 cm on encoders, and four of five rule checks passed in the second demo trial.",
         "fixes": [
           [
-            "The robot keeps rotating 15 to 20 degrees after the motors stop, so a turn timed on the gyro alone overshoots.",
+            "The robot keeps rotating 15 to 20 degrees after the motors stop, so a race turn timed on the gyro alone overshoots.",
             "Slow down before 180°, then creep until a line sensor finds the tape, ignoring the tape until about 150° so the outbound line isn't mistaken for the way home."
           ],
           [
@@ -304,14 +309,18 @@
             "The program needs several readings in a row at 15 cm or less before it turns."
           ],
           [
-            "With one motor slightly weaker, a proportional controller settles beside the line instead of on it.",
-            "An integral term, clamped against wind-up and reset at every state change."
+            "Saving the log to flash froze the gyro for 80 to 390 ms; one save mid-turn sent every later leg off on a diagonal.",
+            "Save only while stopped, or after 3 s on plain floor driving straight. Saves in a 30 s test fell from 26 to 5 and dropped samples from 228 to 88."
+          ],
+          [
+            "The infrared sensor could barely tell the coloured tapes apart, so edges were logged as false checkpoints.",
+            "Look for the END tape only on the last leg, require 1.5 cm of travel on it, and warn at start-up when two tape levels are too close."
           ]
         ]
       },
       "card": {
-        "result": "A four-state program that raced hands-off on November 13.",
-        "fix": "The robot coasted 15–20° past the turn; the fix finishes the turn on the tape."
+        "result": "Raced hands-off; then a black box that rebuilt its own runs.",
+        "fix": "Saving the log froze the gyro mid-turn; now it saves only when stopped."
       }
     },
     {

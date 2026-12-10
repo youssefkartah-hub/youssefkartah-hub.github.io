@@ -446,4 +446,25 @@
     runB.addEventListener('click', run);
     mark(+v0.value);
   })();
+
+  /* ---------- 3D CAD model, loaded only when asked for ---------- */
+  $$('[data-cad]').forEach(function (fig) {
+    var btn = $('.cad-open', fig), note = $('.cad-note', fig);
+    if (!btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var label = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = 'Loading the model…';
+      var lib = new URL(fig.getAttribute('data-cad-lib'), document.baseURI).href;
+      var model = new URL(fig.getAttribute('data-cad'), document.baseURI).href;
+      import(lib).then(function (m) { return m.mount(fig, model); }).then(function () {
+        btn.remove();
+      }).catch(function () {
+        btn.disabled = false;
+        btn.innerHTML = label;
+        if (note) note.textContent = 'The 3D view could not start in this browser. The render shows the same model.';
+      });
+    });
+  });
 })();

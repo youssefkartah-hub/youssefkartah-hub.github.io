@@ -652,6 +652,7 @@ html:not(.js) [data-show] .refl[data-set]{display:grid}
 .mbar-key{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14.5px;color:var(--ink-2)}
 .mbar-key li{display:flex;align-items:center;gap:8px}
 .mbar-key i{display:block;width:14px;height:14px}
+.mbar-key i.res{background:repeating-linear-gradient(45deg,var(--yellow) 0 3px,#fff2a8 3px 6px)}
 .s1{background:#2340E8}.s2{background:#0C1020}.s3{background:#5B74F2}.s4{background:#8A97C9}.s5{background:#2A3042}
 .trade th.win,.trade td.win{background:var(--blue-soft)}
 .trade tr.tot > *{border-top:2px solid var(--ink)}
@@ -746,3 +747,48 @@ html:not(.js) [data-show] .refl[data-set]{display:grid}
 @media (max-width:979px){.ab-photo .plate img{aspect-ratio:4/3;object-position:50% 40%}}
 @media (min-width:860px){.principles li:last-child:nth-child(odd){grid-column:1/-1}}
 .row-facts > div{grid-template-columns:112px minmax(0,1fr)}
+
+/* 3D CAD viewer (payload winch) */
+.cad-stage{aspect-ratio:4/5;max-height:720px}
+.cad-stage picture,.cad-stage img{width:100%;height:100%;object-fit:contain}
+.cad-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none}
+.cad-stage canvas:active{cursor:grabbing}
+.cad-stage.is-live picture,.cad-stage.is-live > img{visibility:hidden}
+.cad-open{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--yellow);color:var(--ink);font:600 14.5px/1 var(--f);cursor:pointer;transition:transform .3s var(--ease)}
+.cad-open:hover{transform:translateY(-2px)}
+.cad-open small{font-weight:400;font-size:13px;opacity:.75}
+.cad-open svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7}
+.cad-open[disabled]{cursor:progress;transform:none}
+html:not(.js) .cad-open{display:none}
+.cad-ui{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:16px}
+.cad-ui[hidden]{display:none}
+.cad-ui label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:15.5px;color:var(--ink-2);flex:1 1 300px}
+.cad-ui output{font:700 15px var(--f);min-width:4.6em;color:var(--ink);font-variant-numeric:tabular-nums}
+.cad-ui .hint{font-size:14px;color:var(--muted);flex-basis:100%}
+.cad-note:empty{display:none}
+@media print{.cad-open,.cad-ui{display:none !important}}
+
+/* risk matrix (M.A.R.V.) */
+.rz-g{fill:#DDEFD9}.rz-w{fill:#FFEFB0}.rz-r{fill:#F6CFC8}
+.rk circle{fill:#fff;stroke:var(--ink);stroke-width:2;transition:fill .3s,stroke .3s}
+.rk text{fill:var(--ink);font-weight:700;transition:fill .3s}
+[data-risk="after"] .rk circle{fill:var(--blue);stroke:var(--blue)}
+[data-risk="after"] .rk text{fill:#fff}
+.rk{transition:transform .7s var(--ease)}
+.rk-ghost{fill:none;stroke:var(--ink);stroke-width:1.2;stroke-dasharray:3 3;opacity:0;transition:opacity .4s}
+[data-risk="after"] .rk-ghost{opacity:.45}
+.rk-1{transform:translate(452px,155px)}[data-risk="after"] .rk-1{transform:translate(434px,205px)}
+.rk-2{transform:translate(526px,155px)}[data-risk="after"] .rk-2{transform:translate(360px,205px)}
+.rk-3{transform:translate(416px,155px)}[data-risk="after"] .rk-3{transform:translate(324px,205px)}
+.rk-4{transform:translate(434px,205px)}[data-risk="after"] .rk-4{transform:translate(342px,255px)}
+.rk-5{transform:translate(434px,105px)}[data-risk="after"] .rk-5{transform:translate(434px,155px)}
+.rkey{list-style:none;display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-2);margin-top:12px}
+.rkey i{display:inline-block;width:14px;height:14px;margin-right:7px;vertical-align:-2px}
+.rkey .g{background:#DDEFD9}.rkey .w{background:#FFEFB0}.rkey .r{background:#F6CFC8}
+.risks td .lv{display:inline-block;padding:3px 9px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+.risks .lv.g{background:#DDEFD9}.risks .lv.w{background:#FFEFB0}.risks .lv.r{background:#F6CFC8}
+.states.s11 li{padding:18px 18px 20px}
+.states .fb{margin-top:10px;font-size:14px;color:var(--ink-2)}
+.states .fb b{color:#B4361F;font-weight:600}
+.chg td.old{color:var(--muted)}
+.bb-enc{fill:#E8622C}.bb-gyro{fill:var(--blue)}
